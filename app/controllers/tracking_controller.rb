@@ -7,5 +7,9 @@ class TrackingController < ApplicationController
 
   def show
     @order = Order.find_by(tracking_number: params[:tracking_number])
+
+    unless @order
+      redirect_to "/track", alert: "No shipment found for tracking number \"#{params[:tracking_number]}\". Please check and try again."
+    end
   end
 end
