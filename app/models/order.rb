@@ -1,3 +1,4 @@
 class Order < ApplicationRecord
-	has_many :tracking_events, dependent: :destroy
+  belongs_to :vessel, optional: true
+  has_many :tracking_events, dependent: :destroy
 end

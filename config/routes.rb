@@ -1,10 +1,11 @@
 Rails.application.routes.draw do
   namespace :admin do
-      resources :orders
-      resources :tracking_events
+    resources :orders
+    resources :tracking_events
+    resources :vessels
 
-      root to: "orders#index"
-    end
+    root to: "vessels#index"
+  end
   resources :orders
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

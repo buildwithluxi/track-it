@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_06_051727) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_08_121630) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_06_051727) do
     t.string "customer_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "vessel_id"
+    t.index ["vessel_id"], name: "index_orders_on_vessel_id"
   end
 
   create_table "tracking_events", force: :cascade do |t|
@@ -32,5 +34,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_06_051727) do
     t.index ["order_id"], name: "index_tracking_events_on_order_id"
   end
 
+  create_table "vessels", force: :cascade do |t|
+    t.string "name"
+    t.string "vessel_number"
+    t.string "origin_port"
+    t.string "destination_port"
+    t.datetime "eta"
+    t.datetime "actual_arrival"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "orders", "vessels"
   add_foreign_key "tracking_events", "orders"
 end

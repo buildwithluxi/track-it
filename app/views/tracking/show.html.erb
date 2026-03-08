@@ -2,49 +2,92 @@
 
   <h1 class="text-3xl font-bold mb-2">Track Parcel</h1>
 
-  <div class="bg-gray-50 p-6 rounded-lg mb-8">
-    <p class="text-gray-500 text-sm">Tracking Number</p>
-    <p class="text-xl font-semibold"><%= @order.tracking_number %></p>
-
-    <p class="text-gray-500 text-sm mt-4">Order Number</p>
-    <p class="font-medium"><%= @order.order_number %></p>
+  <!-- Order Info -->
+  <div class="bg-gray-50 p-6 rounded-lg mb-6">
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-gray-500 text-sm">Tracking Number</p>
+        <p class="text-xl font-semibold"><%= @order.tracking_number %></p>
+      </div>
+      <div>
+        <p class="text-gray-500 text-sm">Order Number</p>
+        <p class="font-medium"><%= @order.order_number %></p>
+      </div>
+      <div>
+        <p class="text-gray-500 text-sm">Customer</p>
+        <p class="font-medium"><%= @order.customer_name %></p>
+      </div>
+    </div>
   </div>
 
+  <!-- Vessel Info -->
+  <% if @order.vessel.present? %>
+    <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg mb-6">
+      <h2 class="text-lg font-semibold text-blue-800 mb-4">🚢 Vessel Information</h2>
+      <div class="grid grid-cols-2 gap-4 text-sm">
+        <div>
+          <p class="text-blue-500">Vessel Name</p>
+          <p class="font-medium text-gray-800"><%= @order.vessel.name %></p>
+        </div>
+        <div>
+          <p class="text-blue-500">Vessel Number</p>
+          <p class="font-medium text-gray-800"><%= @order.vessel.vessel_number %></p>
+        </div>
+        <div>
+          <p class="text-blue-500">Origin Port</p>
+          <p class="font-medium text-gray-800"><%= @order.vessel.origin_port %></p>
+        </div>
+        <div>
+          <p class="text-blue-500">Destination Port</p>
+          <p class="font-medium text-gray-800"><%= @order.vessel.destination_port %></p>
+        </div>
+        <div>
+          <p class="text-blue-500">ETA</p>
+          <p class="font-medium text-gray-800">
+            <%= @order.vessel.eta&.strftime("%d %b %Y %H:%M") || "—" %>
+          </p>
+        </div>
+        <div>
+          <p class="text-blue-500">Vessel Status</p>
+          <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-1 rounded-full">
+            <%= @order.vessel.status %>
+          </span>
+        </div>
+      </div>
+    </div>
+  <% end %>
 
+  <!-- Tracking History -->
   <h2 class="text-xl font-semibold mb-6">Tracking History</h2>
 
-  <div class="space-y-6">
+  <% if @order.tracking_events.empty? %>
+    <p class="text-gray-400 text-sm">No tracking events yet.</p>
+  <% else %>
+    <div class="space-y-6">
+      <% @order.tracking_events.order(created_at: :desc).each_with_index do |event, index| %>
+        <div class="flex items-start gap-4">
 
-    <% @order.tracking_events.order(created_at: :desc).each do |event| %>
+          <!-- Timeline dot -->
+          <div class="flex flex-col items-center">
+            <div class="w-4 h-4 <%= index == 0 ? 'bg-green-500' : 'bg-gray-300' %> rounded-full mt-1"></div>
+            <div class="w-px bg-gray-200 flex-1 mt-1"></div>
+          </div>
 
-      <div class="flex items-start gap-4">
+          <!-- Event content -->
+          <div class="pb-6">
+            <p class="font-semibold text-gray-800"><%= event.status %></p>
+            <p class="text-gray-500 text-sm"><%= event.location %></p>
+            <% if event.remarks.present? %>
+              <p class="text-gray-400 text-sm mt-1 italic"><%= event.remarks %></p>
+            <% end %>
+            <p class="text-gray-400 text-xs mt-1">
+              <%= event.created_at.strftime("%d %b %Y %H:%M") %>
+            </p>
+          </div>
 
-        <!-- Timeline dot -->
-        <div class="flex flex-col items-center">
-          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
-          <div class="w-px bg-gray-300 flex-1"></div>
         </div>
-
-        <!-- Event content -->
-        <div class="pb-6">
-          <p class="font-semibold text-gray-800">
-            <%= event.status %>
-          </p>
-
-          <p class="text-gray-500 text-sm">
-            <%= event.location %>
-          </p>
-
-          <p class="text-gray-400 text-sm mt-1">
-            <%= event.created_at.strftime("%d %b %Y %H:%M") %>
-          </p>
-
-        </div>
-
-      </div>
-
-    <% end %>
-
-  </div>
+      <% end %>
+    </div>
+  <% end %>
 
 </div>
