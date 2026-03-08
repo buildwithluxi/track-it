@@ -1,0 +1,69 @@
+<!-- Header -->
+<div class="bg-white border-b border-gray-200 px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+  <div>
+    <h1 class="text-xl font-bold text-gray-900">Tracking Events</h1>
+    <p class="text-sm text-gray-400 mt-0.5">Log status updates for individual orders</p>
+  </div>
+  <%= link_to new_admin_tracking_event_path, class: "bg-black text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-gray-800 transition" do %>
+    + New Event
+  <% end %>
+</div>
+
+<div class="px-8 py-6">
+
+  <!-- Search -->
+  <div class="mb-4">
+    <form method="get" action="<%= admin_tracking_events_path %>">
+      <input type="text" name="search" value="<%= params[:search] %>"
+        placeholder="Search tracking events..."
+        class="w-full max-w-sm border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Order</th>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Status</th>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Location</th>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Remarks</th>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Date</th>
+          <th class="text-left px-6 py-3 text-gray-500 font-medium text-xs uppercase tracking-wide">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @resources.each do |event| %>
+          <tr class="hover:bg-gray-50 transition">
+            <td class="px-6 py-4">
+              <p class="font-semibold text-gray-900 text-xs"><%= event.order.customer_name %></p>
+              <span class="font-mono text-gray-500 text-xs bg-gray-100 px-1.5 py-0.5 rounded"><%= event.order.tracking_number %></span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="bg-black text-white text-xs font-semibold px-2.5 py-1 rounded-full"><%= event.status %></span>
+            </td>
+            <td class="px-6 py-4 text-gray-600"><%= event.location || "—" %></td>
+            <td class="px-6 py-4 text-gray-400 italic text-xs max-w-xs truncate"><%= event.remarks || "—" %></td>
+            <td class="px-6 py-4 text-gray-500 text-xs whitespace-nowrap">
+              <%= event.created_at.strftime("%d %b %Y, %H:%M") %>
+            </td>
+            <td class="px-6 py-4 flex gap-2">
+              <%= link_to "Edit", edit_admin_tracking_event_path(event), class: "text-xs bg-black text-white px-3 py-1.5 rounded-lg hover:bg-gray-800 transition" %>
+              <%= link_to "Delete", admin_tracking_event_path(event), method: :delete, data: { turbo_method: :delete, turbo_confirm: "Delete this event?" }, class: "text-xs border border-red-200 text-red-500 px-3 py-1.5 rounded-lg hover:bg-red-50 transition" %>
+            </td>
+          </tr>
+        <% end %>
+
+        <% if @resources.empty? %>
+          <tr>
+            <td colspan="6" class="px-6 py-12 text-center text-gray-400 text-sm">
+              No tracking events yet. <a href="<%= new_admin_tracking_event_path %>" class="text-black font-semibold underline">Add the first one →</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+</div>
