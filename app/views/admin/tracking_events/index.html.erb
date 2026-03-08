@@ -34,7 +34,7 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-100">
-        <% @resources.each do |event| %>
+        <% resources.each do |event| %>
           <tr class="hover:bg-gray-50 transition">
             <td class="px-6 py-4">
               <p class="font-semibold text-gray-900 text-xs"><%= event.order.customer_name %></p>
@@ -55,7 +55,7 @@
           </tr>
         <% end %>
 
-        <% if @resources.empty? %>
+        <% if resources.empty? %>
           <tr>
             <td colspan="6" class="px-6 py-12 text-center text-gray-400 text-sm">
               No tracking events yet. <a href="<%= new_admin_tracking_event_path %>" class="text-black font-semibold underline">Add the first one →</a>

@@ -54,7 +54,7 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-100">
-        <% @resources.each do |vessel| %>
+        <% resources.each do |vessel| %>
           <tr class="hover:bg-gray-50 transition">
             <td class="px-6 py-4">
               <p class="font-semibold text-gray-900"><%= vessel.name %></p>
@@ -91,7 +91,7 @@
           </tr>
         <% end %>
 
-        <% if @resources.empty? %>
+        <% if resources.empty? %>
           <tr>
             <td colspan="6" class="px-6 py-12 text-center text-gray-400 text-sm">
               No vessels yet. <a href="<%= new_admin_vessel_path %>" class="text-black font-semibold underline">Add the first one →</a>
@@ -103,9 +103,9 @@
   </div>
 
   <!-- Pagination -->
-  <% if @resources.respond_to?(:total_pages) && @resources.total_pages > 1 %>
+  <% if resources.respond_to?(:total_pages) && resources.total_pages > 1 %>
     <div class="mt-4 flex justify-center gap-2 text-sm">
-      <%= paginate @resources %>
+      <%= paginate resources %>
     </div>
   <% end %>
 
