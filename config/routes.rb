@@ -19,6 +19,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root to: "tracking#index"
   get "/track", to: "tracking#index"
   get "/track/:tracking_number", to: "tracking#show", as: :tracking_result
 end
