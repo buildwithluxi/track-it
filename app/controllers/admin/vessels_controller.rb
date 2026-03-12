@@ -8,6 +8,7 @@ module Admin
         total_orders: Order.count
       }
       super
+      @resources = Vessel.order(created_at: :desc)
     end
   end
 end
